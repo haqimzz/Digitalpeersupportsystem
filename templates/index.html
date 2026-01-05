@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Peer Support System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <!-- Header with Logo and Language Toggle -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo-container">
+                    <div class="heart-icon">
+                        <div class="heart-shape"></div>
+                        <div class="cross">+</div>
+                    </div>
+                    <h1 class="logo-text">
+                        <span class="logo-text-blue" data-eng="Software Engineer" data-bm="Jurutera Perisian">Software Engineer</span>
+                        <span class="logo-text-green" data-eng="Project" data-bm="Projek">Project</span>
+                    </h1>
+                </div>
+                <div class="language-toggle">
+                    <button class="lang-btn" id="btnBM" onclick="switchLanguage('bm')">BM</button>
+                    <button class="lang-btn active" id="btnENG" onclick="switchLanguage('eng')">ENG</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Left Column - Information Sections -->
+            <div class="left-column">
+                <!-- Fact Section -->
+                <div class="info-box">
+                    <h3 class="info-box-title" data-eng="Fact:" data-bm="Fakta:">Fact:</h3>
+                    <p class="info-box-text" data-eng="Mental health has become a significant concern for high school students in Malaysia as academic pressure, social expectations, and the digital world place increasing strain on young people's emotional well-being. Recent research shows that only about one-third of Malaysian students screened were found to have mental health within the normal range, with more than 60% exhibiting symptoms of depression, stress, or anxiety, and some requiring professional support." data-bm="Kesihatan mental telah menjadi kebimbangan penting bagi pelajar sekolah menengah di Malaysia kerana tekanan akademik, jangkaan sosial, dan dunia digital meletakkan tekanan yang semakin meningkat terhadap kesejahteraan emosi golongan muda. Penyelidikan terkini menunjukkan bahawa hanya kira-kira satu pertiga daripada pelajar Malaysia yang disaring didapati mempunyai kesihatan mental dalam lingkungan normal, dengan lebih daripada 60% menunjukkan simptom kemurungan, tekanan, atau kebimbangan, dan ada yang memerlukan sokongan profesional.">Mental health has become a significant concern for high school students in Malaysia as academic pressure, social expectations, and the digital world place increasing strain on young people's emotional well-being. Recent research shows that only about one-third of Malaysian students screened were found to have mental health within the normal range, with more than 60% exhibiting symptoms of depression, stress, or anxiety, and some requiring professional support.</p>
+                </div>
+
+                <!-- Objective Section -->
+                <div class="info-box">
+                    <h3 class="info-box-title" data-eng="OBJECTIVE:" data-bm="OBJEKTIF:">OBJECTIVE:</h3>
+                    <p class="info-box-text" data-eng="the objective of the system is to provide a support for students to overcome the mental health issues nowadays." data-bm="objektif sistem ini adalah untuk memberikan sokongan kepada pelajar untuk mengatasi isu kesihatan mental pada masa kini.">the objective of the system is to provide a support for students to overcome the mental health issues nowadays.</p>
+                </div>
+
+                <!-- Reference Section -->
+                <div class="info-box">
+                    <h3 class="info-box-title" data-eng="Reference:" data-bm="Rujukan:">Reference:</h3>
+                    <p class="info-box-text">
+                        <span data-eng="Articles-" data-bm="Artikel-">Articles-</span>
+                        <a href="https://www.sinardaily.my/article/731038/focus/national/majority-of-malaysian-students-suffering-in-silence-with-mental-health-issues---expert?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" class="reference-link">Sinar Daily</a>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Right Column - Welcome Content -->
+            <div class="right-column">
+                <div class="content-wrapper">
+                    <!-- Icon and Welcome Text -->
+                    <div class="icon-section">
+                        <img src="{{ url_for('static', filename='images/icon.png') }}" alt="Peer Support Icon" class="support-icon">
+                    </div>
+                    
+                    <h2 class="welcome-text" data-eng="Welcome to our first Digital Peer Support System" data-bm="Selamat datang ke sistem sokongan rakan sebaya digital pertama kami">Welcome to our first Digital Peer Support System</h2>
+                    
+                    <p class="description" data-eng="Need to talk to someone?" data-bm="Perlu bercakap dengan seseorang?">Need to talk to someone?</p>
+                    <p class="description" data-eng="Connect with a peer supporter today." data-bm="Berhubung dengan penyokong rakan sebaya hari ini.">Connect with a peer supporter today.</p>
+
+                    <!-- Separator Lines -->
+                    <div class="separator">
+                        <div class="separator-line"></div>
+                        <div class="separator-line"></div>
+                    </div>
+
+                    <!-- Get Started Button -->
+                    <a href="{{ url_for('login') }}" class="btn-get-started" data-eng="Go to Log In Page" data-bm="Pergi ke Halaman Log Masuk">Go to Log In Page</a>
+
+                    <!-- Trusted Text -->
+                    <p class="trusted-text" data-eng="Trusted by leading educational support in Malaysia" data-bm="Dipercayai oleh sokongan pendidikan terkemuka di Malaysia">"Trusted by leading educational support in Malaysia"</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        function switchLanguage(lang) {
+            // Update button states
+            document.getElementById('btnBM').classList.toggle('active', lang === 'bm');
+            document.getElementById('btnENG').classList.toggle('active', lang === 'eng');
+
+            // Update all elements with data attributes
+            const elements = document.querySelectorAll('[data-eng][data-bm]');
+            elements.forEach(element => {
+                element.textContent = element.getAttribute(`data-${lang}`);
+            });
+
+            // Store language preference
+            localStorage.setItem('preferredLanguage', lang);
+        }
+
+        // Load saved language preference on page load
+        window.addEventListener('DOMContentLoaded', function() {
+            const savedLang = localStorage.getItem('preferredLanguage') || 'eng';
+            switchLanguage(savedLang);
+        });
+    </script>
+</body>
+</html>
+

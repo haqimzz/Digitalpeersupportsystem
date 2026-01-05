@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generate Report - Digital Peer Support System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        .report-form-container {
+            min-height: 100vh;
+            padding: 20px;
+            background: white;
+        }
+
+        .report-form-card {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .form-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #2D5016;
+            margin-bottom: 20px;
+        }
+
+        .form-description {
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background-color: #2D5016;
+            color: white;
+        }
+
+        .btn-secondary {
+            background-color: #999;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #3D7026;
+        }
+
+        .btn-secondary:hover {
+            background-color: #777;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="report-form-container">
+        <div class="report-form-card">
+            <h1 class="form-title">Generate Report</h1>
+            <p class="form-description">
+                Generate a comprehensive report from all activity logs and alerts in the system.
+            </p>
+
+            <form method="POST">
+                <p>Click the button below to generate a report with all available data.</p>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Generate Report</button>
+                    <a href="{{ url_for('teacher_dashboard') }}" class="btn btn-secondary">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
+
+
+
+

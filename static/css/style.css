@@ -1,0 +1,734 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    background-image: url('../images/wallpaper.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    color: #000000;
+    line-height: 1.6;
+    position: relative;
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(255, 255, 255, 0.85);
+    z-index: -1;
+}
+
+.container {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px;
+    min-height: 100vh;
+    position: relative;
+    z-index: 1;
+}
+
+/* Header Styles */
+.header {
+    margin-bottom: 40px;
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.heart-icon {
+    position: relative;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.heart-shape {
+    position: absolute;
+    width: 28px;
+    height: 28px;
+    background-color: #FF3B30;
+    transform: rotate(-45deg);
+}
+
+.heart-shape::before,
+.heart-shape::after {
+    content: '';
+    position: absolute;
+    width: 28px;
+    height: 28px;
+    background-color: #FF3B30;
+    border-radius: 50%;
+}
+
+.heart-shape::before {
+    top: -14px;
+    left: 0;
+}
+
+.heart-shape::after {
+    left: 14px;
+    top: 0;
+}
+
+.cross {
+    position: relative;
+    z-index: 2;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: bold;
+    transform: rotate(45deg);
+    line-height: 1;
+    text-shadow: 0 0 2px rgba(0,0,0,0.3);
+}
+
+.logo-text {
+    font-size: 18px;
+    font-weight: 600;
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+}
+
+/* Language Toggle Buttons */
+.language-toggle {
+    display: flex;
+    gap: 8px;
+}
+
+.lang-btn {
+    padding: 8px 16px;
+    border: 2px solid #007AFF;
+    background-color: #ffffff;
+    color: #007AFF;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.lang-btn:hover {
+    background-color: #f0f0f0;
+}
+
+.lang-btn.active {
+    background-color: #007AFF;
+    color: #ffffff;
+}
+
+.logo-text-blue {
+    color: #007AFF;
+}
+
+.logo-text-green {
+    color: #34C759;
+}
+
+/* Main Content */
+.main-content {
+    padding: 40px 0;
+    min-height: calc(100vh - 100px);
+    display: flex;
+    gap: 40px;
+    align-items: flex-start;
+    justify-content: space-between;
+}
+
+/* Left Column - Information Boxes */
+.left-column {
+    flex: 1;
+    max-width: 45%;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.info-box {
+    background-color: #E5E5E5;
+    border: 2px solid #CCCCCC;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.info-box-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: #000000;
+    margin-bottom: 12px;
+}
+
+.info-box-text {
+    font-size: 15px;
+    color: #000000;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.reference-link {
+    color: #007AFF;
+    text-decoration: underline;
+    transition: color 0.3s ease;
+}
+
+.reference-link:hover {
+    color: #0051D5;
+}
+
+/* Right Column - Welcome Content */
+.right-column {
+    flex: 1;
+    max-width: 45%;
+    display: flex;
+    justify-content: center;
+}
+
+.content-wrapper {
+    width: 100%;
+    max-width: 500px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    padding-bottom: 40px;
+}
+
+/* Icon Section */
+.icon-section {
+    margin-bottom: 10px;
+}
+
+.support-icon {
+    width: 120px;
+    height: 120px;
+    object-fit: contain;
+}
+
+/* Welcome Text */
+.welcome-text {
+    font-size: 32px;
+    font-weight: 700;
+    color: #000000;
+    line-height: 1.2;
+    margin: 0;
+    text-align: center;
+}
+
+/* Description Text */
+.description {
+    font-size: 16px;
+    color: #000000;
+    margin: 0;
+    text-align: center;
+}
+
+/* Separator Lines */
+.separator {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+    margin: 20px 0;
+}
+
+.separator-line {
+    width: 100%;
+    height: 1px;
+    background-color: #D1D1D6;
+    border: none;
+}
+
+/* Button Styles */
+.btn-get-started {
+    background-color: #5AC8FA;
+    color: #ffffff;
+    padding: 16px 32px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-size: 17px;
+    font-weight: 600;
+    display: inline-block;
+    width: 100%;
+    max-width: 300px;
+    text-align: center;
+    transition: background-color 0.3s ease;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-get-started:hover {
+    background-color: #4AB8EA;
+}
+
+.btn-get-started:active {
+    background-color: #3AA8DA;
+}
+
+/* Trusted Text */
+.trusted-text {
+    font-size: 14px;
+    font-style: italic;
+    color: #000000;
+    margin: 0;
+    margin-top: 10px;
+}
+
+/* Mobile Responsive Styles */
+@media screen and (max-width: 768px) {
+    .container {
+        padding: 16px;
+    }
+
+    .header-content {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .language-toggle {
+        width: 100%;
+        justify-content: flex-end;
+    }
+
+    .logo-text {
+        font-size: 16px;
+    }
+
+    .heart-icon {
+        width: 24px;
+        height: 24px;
+    }
+
+    .heart-shape {
+        width: 20px;
+        height: 20px;
+    }
+
+    .heart-shape::before,
+    .heart-shape::after {
+        width: 20px;
+        height: 20px;
+    }
+
+    .heart-shape::before {
+        top: -10px;
+    }
+
+    .heart-shape::after {
+        left: 10px;
+    }
+
+    .cross {
+        font-size: 12px;
+    }
+
+    .main-content {
+        flex-direction: column;
+        gap: 30px;
+    }
+
+    .left-column,
+    .right-column {
+        max-width: 100%;
+    }
+
+    .content-wrapper {
+        gap: 20px;
+        padding: 0 10px;
+    }
+
+    .support-icon {
+        width: 100px;
+        height: 100px;
+    }
+
+    .welcome-text {
+        font-size: 28px;
+    }
+
+    .description {
+        font-size: 15px;
+    }
+
+    .btn-get-started {
+        padding: 14px 28px;
+        font-size: 16px;
+        max-width: 100%;
+    }
+
+    .separator {
+        gap: 6px;
+        margin: 16px 0;
+    }
+
+    .info-box {
+        padding: 16px;
+    }
+
+    .info-box-title {
+        font-size: 16px;
+    }
+
+    .info-box-text {
+        font-size: 14px;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .logo-text {
+        font-size: 14px;
+    }
+
+    .heart-icon {
+        width: 20px;
+        height: 20px;
+    }
+
+    .heart-shape {
+        width: 18px;
+        height: 18px;
+    }
+
+    .heart-shape::before,
+    .heart-shape::after {
+        width: 18px;
+        height: 18px;
+    }
+
+    .heart-shape::before {
+        top: -9px;
+    }
+
+    .heart-shape::after {
+        left: 9px;
+    }
+
+    .cross {
+        font-size: 10px;
+    }
+
+    .lang-btn {
+        padding: 6px 12px;
+        font-size: 12px;
+    }
+
+    .support-icon {
+        width: 80px;
+        height: 80px;
+    }
+
+    .welcome-text {
+        font-size: 24px;
+    }
+
+    .description {
+        font-size: 14px;
+    }
+
+    .info-box {
+        padding: 12px;
+    }
+
+    .info-box-title {
+        font-size: 14px;
+    }
+
+    .info-box-text {
+        font-size: 13px;
+    }
+}
+
+/* Tablet Styles */
+@media screen and (min-width: 769px) and (max-width: 1024px) {
+    .welcome-text {
+        font-size: 30px;
+    }
+
+    .support-icon {
+        width: 110px;
+        height: 110px;
+    }
+}
+
+/* Large Desktop Styles */
+@media screen and (min-width: 1200px) {
+    .content-wrapper {
+        max-width: 600px;
+    }
+
+    .welcome-text {
+        font-size: 36px;
+    }
+
+    .support-icon {
+        width: 140px;
+        height: 140px;
+    }
+}
+
+/* Login Page Styles */
+.login-container {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    padding: 20px;
+}
+
+.login-language-toggle {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    display: flex;
+    gap: 8px;
+    z-index: 10;
+}
+
+.login-main-content {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 60px 20px;
+}
+
+.login-form-wrapper {
+    width: 100%;
+    max-width: 450px;
+    margin: 0 auto;
+}
+
+.login-title {
+    font-size: 42px;
+    font-weight: 700;
+    color: #2D5016;
+    margin-bottom: 16px;
+    text-align: center;
+}
+
+.login-subtitle {
+    font-size: 16px;
+    color: #666666;
+    margin-bottom: 32px;
+    text-align: center;
+    line-height: 1.5;
+}
+
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.input-group {
+    position: relative;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 14px 16px;
+    font-size: 16px;
+    border: 1px solid #E0E0E0;
+    border-radius: 8px;
+    background-color: #ffffff;
+    color: #000000;
+    transition: border-color 0.3s ease;
+}
+
+.input-group input:focus {
+    outline: none;
+    border-color: #2D5016;
+}
+
+.input-group input::placeholder {
+    color: #999999;
+}
+
+.role-select {
+    width: 100%;
+    padding: 14px 16px;
+    font-size: 16px;
+    border: 1px solid #E0E0E0;
+    border-radius: 8px;
+    background-color: #ffffff;
+    color: #000000;
+    transition: border-color 0.3s ease;
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23333' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 16px center;
+    padding-right: 40px;
+}
+
+.role-select:focus {
+    outline: none;
+    border-color: #2D5016;
+}
+
+.password-group {
+    position: relative;
+}
+
+.password-toggle {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 18px;
+    padding: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.login-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 8px;
+}
+
+.remember-me {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    color: #333333;
+    cursor: pointer;
+}
+
+.remember-me input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+    accent-color: #2D5016;
+}
+
+.login-btn {
+    width: 100%;
+    padding: 14px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #ffffff;
+    background-color: #2D5016;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    margin-top: 8px;
+}
+
+.login-btn:hover {
+    background-color: #3D7026;
+}
+
+.login-btn:active {
+    background-color: #1D4006;
+}
+
+/* Flash Messages */
+.flash-messages {
+    margin-bottom: 20px;
+}
+
+.flash-message {
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+.flash-success {
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.flash-error {
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+.register-link {
+    text-align: center;
+    margin-top: 16px;
+    font-size: 14px;
+    color: #666666;
+}
+
+.register-link a {
+    color: #2D5016;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.register-link a:hover {
+    text-decoration: underline;
+}
+
+/* Login Page Mobile Responsive */
+@media screen and (max-width: 768px) {
+    .login-main-content {
+        padding: 40px 20px;
+    }
+
+    .login-title {
+        font-size: 32px;
+    }
+
+    .login-subtitle {
+        font-size: 14px;
+    }
+
+    .login-language-toggle {
+        position: fixed;
+        top: 15px;
+        right: 15px;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .login-title {
+        font-size: 28px;
+    }
+
+    .login-subtitle {
+        font-size: 13px;
+    }
+
+    .input-group input {
+        padding: 12px 14px;
+        font-size: 15px;
+    }
+}
+

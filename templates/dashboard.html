@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Digital Peer Support System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-main-content">
+            <div class="login-form-wrapper">
+                <h1 class="login-title">Welcome, {{ username }}!</h1>
+                <p class="login-subtitle">You are successfully logged in.</p>
+                <a href="{{ url_for('logout') }}" class="login-btn" style="text-decoration: none; display: inline-block; margin-top: 20px;">Log Out</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+
+
+
+
+
+

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - Digital Peer Support System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="login-container">
+        <!-- Language Toggle -->
+        <div class="login-language-toggle">
+            <button class="lang-btn" id="btnBM" onclick="switchLanguage('bm')">BM</button>
+            <button class="lang-btn active" id="btnENG" onclick="switchLanguage('eng')">ENG</button>
+        </div>
+
+        <div class="login-main-content">
+            <div class="login-form-wrapper">
+                <h1 class="login-title" data-eng="Create Account" data-bm="Cipta Akaun">Create Account</h1>
+                <p class="login-subtitle" data-eng="Sign up to start your journey toward clarity, balance and to your Safe Space." data-bm="Daftar untuk memulakan perjalanan anda ke arah kejelasan, keseimbangan dan ke Ruang Selamat anda.">Sign up to start your journey toward clarity, balance and to your Safe Space.</p>
+
+                <!-- Flash Messages -->
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                        <div class="flash-messages">
+                            {% for category, message in messages %}
+                                <div class="flash-message flash-{{ category }}">
+                                    {{ message }}
+                                </div>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                {% endwith %}
+
+                <form class="login-form" method="POST" action="{{ url_for('register') }}">
+                    <div class="input-group">
+                        <input type="text" id="username" name="username" placeholder="Username" required>
+                    </div>
+
+                    <div class="input-group password-group">
+                        <input type="password" id="password" name="password" placeholder="Password" required>
+                        <button type="button" class="password-toggle" onclick="togglePassword('password')">
+                            <span class="eye-icon">👁️</span>
+                        </button>
+                    </div>
+
+                    <div class="input-group password-group">
+                        <input type="password" id="confirm_password" name="confirm_password" placeholder="Confirm Password" required>
+                        <button type="button" class="password-toggle" onclick="togglePassword('confirm_password')">
+                            <span class="eye-icon">👁️</span>
+                        </button>
+                    </div>
+
+                    <div class="input-group">
+                        <select id="role" name="role" class="role-select" required>
+                            <option value="" data-eng="Select your role" data-bm="Pilih peranan anda">Select your role</option>
+                            <option value="student" data-eng="Student" data-bm="Pelajar">Student</option>
+                            <option value="counselor" data-eng="Counselor" data-bm="Kaunselor">Counselor</option>
+                            <option value="teacher" data-eng="Teacher" data-bm="Guru">Teacher</option>
+                            <option value="prefect" data-eng="Prefect" data-bm="Pengawas">Prefect</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="login-btn" data-eng="Register" data-bm="Daftar">Register</button>
+                    
+                    <p class="register-link">
+                        <span data-eng="Already have an account? " data-bm="Sudah ada akaun? ">Already have an account? </span>
+                        <a href="{{ url_for('login') }}" data-eng="Log in here" data-bm="Log masuk di sini">Log in here</a>
+                    </p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function switchLanguage(lang) {
+            // Update button states
+            document.getElementById('btnBM').classList.toggle('active', lang === 'bm');
+            document.getElementById('btnENG').classList.toggle('active', lang === 'eng');
+
+            // Update all elements with data attributes
+            const elements = document.querySelectorAll('[data-eng][data-bm]');
+            elements.forEach(element => {
+                if (element.tagName === 'OPTION') {
+                    // Handle select options
+                    const value = element.getAttribute(`data-${lang}`);
+                    if (value) {
+                        element.textContent = value;
+                    }
+                } else {
+                    element.textContent = element.getAttribute(`data-${lang}`);
+                }
+            });
+
+            // Store language preference
+            localStorage.setItem('preferredLanguage', lang);
+        }
+
+        function togglePassword(fieldId) {
+            const passwordInput = document.getElementById(fieldId);
+            const eyeIcon = passwordInput.nextElementSibling.querySelector('.eye-icon');
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                eyeIcon.textContent = '👁️‍🗨️';
+            } else {
+                passwordInput.type = 'password';
+                eyeIcon.textContent = '👁️';
+            }
+        }
+
+        // Load saved language preference on page load
+        window.addEventListener('DOMContentLoaded', function() {
+            const savedLang = localStorage.getItem('preferredLanguage') || 'eng';
+            switchLanguage(savedLang);
+        });
+    </script>
+</body>
+</html>
+
+

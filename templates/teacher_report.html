@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generated Report - Digital Peer Support System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        .report-container {
+            min-height: 100vh;
+            padding: 20px;
+            background: white;
+        }
+
+        .report-header {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #2D5016;
+        }
+
+        .report-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: #2D5016;
+        }
+
+        .report-meta {
+            color: #666;
+            margin-top: 10px;
+        }
+
+        .report-section {
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #2D5016;
+            margin-bottom: 15px;
+        }
+
+        .report-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        .report-table th,
+        .report-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #E0E0E0;
+        }
+
+        .report-table th {
+            background-color: #2D5016;
+            color: white;
+            font-weight: 600;
+        }
+
+        .report-actions {
+            margin-top: 30px;
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background-color: #2D5016;
+            color: white;
+        }
+
+        .btn-secondary {
+            background-color: #007AFF;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #3D7026;
+        }
+
+        .btn-secondary:hover {
+            background-color: #0051D5;
+        }
+    </style>
+</head>
+<body>
+    <div class="report-container">
+        <div style="max-width: 1200px; margin: 0 auto;">
+            <div class="report-header">
+                <h1 class="report-title">Activity Report</h1>
+                <div class="report-meta">
+                    Generated on: {{ report_data.timestamp[:19] }}
+                </div>
+            </div>
+
+            <div class="report-section">
+                <h2 class="section-title">Summary</h2>
+                <p><strong>Total Activities:</strong> {{ report_data.total_activities }}</p>
+            </div>
+
+            <div class="report-section">
+                <h2 class="section-title">Activity Logs</h2>
+                <table class="report-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Username</th>
+                            <th>Activity Type</th>
+                            <th>Description</th>
+                            <th>Severity</th>
+                            <th>Timestamp</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for log in report_data.logs %}
+                        <tr>
+                            <td>{{ log.id }}</td>
+                            <td>{{ log.username }}</td>
+                            <td>{{ log.activity_type }}</td>
+                            <td>{{ log.description }}</td>
+                            <td>{{ log.severity }}</td>
+                            <td>{{ log.timestamp[:19] }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="report-actions">
+                <button onclick="window.print()" class="btn btn-primary">Print Report</button>
+                <a href="{{ url_for('teacher_dashboard') }}" class="btn btn-secondary">Back to Dashboard</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+
+
+
+
